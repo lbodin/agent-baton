@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "profiles": {
+    "opus-5.5-high": {
+      "enabled": true,
+      "lab": "claude",
+      "agent": "claude",
+      "binary": "~/.local/bin/claude",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "strengths": [],
+      "headless_args": [
+        "-p",
+        "--model", "{model}",
+        "--effort", "{effort}",
+        "--permission-mode", "auto",
+        "--no-session-persistence"
+      ],
+      "prompt_mode": "arg",
+      "cwd_mode": "main",
+      "env": {},
+      "verified_utc": null,
+      "notes": "Auto-loads AGENTS.md via CLAUDE.md (@AGENTS.md)."
+    },
+    "opus-5.5-medium": {
+      "enabled": true,
+      "lab": "claude",
+      "agent": "claude",
+      "binary": "~/.local/bin/claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "strengths": [],
+      "headless_args": [
+        "-p",
+        "--model", "{model}",
+        "--effort", "{effort}",
+        "--permission-mode", "auto",
+        "--no-session-persistence"
+      ],
+      "prompt_mode": "arg",
+      "cwd_mode": "main",
+      "env": {},
+      "verified_utc": null,
+      "notes": "Lower-effort Claude Opus profile for bounded/medium tasks."
+    },
+    "astra-6.2-high": {
+      "enabled": true,
+      "lab": "codex",
+      "agent": "codex",
+      "binary": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "strengths": [],
+      "headless_args": [
+        "exec",
+        "-m", "{model}",
+        "-c", "model_reasoning_effort=\"{effort}\"",
+        "-s", "workspace-write",
+        "--add-dir", "{main_root}/.git",
+        "-C", "{main_root}",
+        "--ephemeral"
+      ],
+      "prompt_mode": "arg",
+      "cwd_mode": "main",
+      "env": {
+        "PATH": "$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+      },
+      "verified_utc": null,
+      "notes": "Bare \"codex\" resolves via the PATH entry above (Apple Silicon macOS: /opt/homebrew/bin; Linux/Intel macOS: usually /usr/local/bin). Writable .git permits linked worktree commits and exposes Git metadata. See README sandbox notes."
+    },
+    "sol-high": {
+      "enabled": true,
+      "lab": "codex",
+      "agent": "codex",
+      "binary": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "strengths": [],
+      "headless_args": [
+        "exec",
+        "-m", "{model}",
+        "-c", "model_reasoning_effort=\"{effort}\"",
+        "-s", "workspace-write",
+        "--add-dir", "{main_root}/.git",
+        "-C", "{main_root}",
+        "--ephemeral"
+      ],
+      "prompt_mode": "arg",
+      "cwd_mode": "main",
+      "env": {
+        "PATH": "$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+      },
+      "verified_utc": null,
+      "notes": "Bare \"codex\" resolves via the PATH entry above. Requires current Codex CLI version supporting gpt-6.2-sol; verify with `baton roster --check`."
+    },
+    "gemini-high": {
+      "enabled": true,
+      "lab": "antigravity",
+      "agent": "gemini",
+      "binary": "~/.local/bin/agy",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "strengths": [],
+      "headless_args": [
+        "-p",
+        "--model", "{model}"
+      ],
+      "prompt_mode": "arg",
+      "cwd_mode": "main",
+      "env": {},
+      "verified_utc": null,
+      "notes": "Verify ~/.gemini/antigravity-cli/settings.json before headless runs; see README sandbox notes."
+    }
+  }
+}
