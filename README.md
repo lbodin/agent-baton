@@ -2,7 +2,7 @@
 
 Lightweight, zero-dependency task locking, worktree isolation, and clean handoffs for running coding agents from multiple labs (**Claude Code**, **ChatGPT/Codex**, and **Gemini/Antigravity**) in the same git repository without race conditions.
 
-> **Status:** `v0.2`, tested in a live 3-lab dogfood run on a private Python project (4 parallel tasks across Claude, Codex, and Gemini including a mid-flight handoff: 0 merge conflicts, 83/83 tests passing, clean `main`). The bottom half of this README holds design rationale, invariants, and per-lab sandbox notes.
+> **Status:** `v0.3.0`. The core claim/pass/release workflow was tested in a live 3-lab dogfood run on a private Python project (4 parallel tasks across Claude, Codex, and Gemini including a mid-flight handoff: 0 merge conflicts, 83/83 tests passing, clean `main`). `v1.0.0` is planned after live-dogfooding `baton spawn` and the `baton-coordinator` skill. The bottom half of this README holds design rationale, invariants, and per-lab sandbox notes.
 
 ---
 
