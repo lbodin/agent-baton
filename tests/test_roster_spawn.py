@@ -637,6 +637,25 @@ class TestRosterAndSpawn(unittest.TestCase):
         self.assertEqual(r_spawn.returncode, 1)
         self.assertIn("disabled", r_spawn.stderr)
 
+    def test_starter_template_gemini_prompt_and_local_bin_path(self) -> None:
+        tmp = tempfile.TemporaryDirectory(prefix="baton-starter-tpl-")
+        self.addCleanup(tmp.cleanup)
+        roster_path = self._operator_roster(Path(tmp.name))
+        init_roster(roster_path)
+        roster = load_roster(roster_path)
+
+        for profile in roster.profiles:
+            env_map = dict(profile.env)
+            self.assertIn("$HOME/.local/bin", env_map.get("PATH", ""), profile.name)
+
+        gemini = {p.name: p for p in roster.profiles}["gemini-high"]
+        self.assertEqual(gemini.prompt_mode, "placeholder")
+        self.assertIn("-p={prompt}", gemini.headless_args)
+        self.assertLess(
+            gemini.headless_args.index("--model"),
+            gemini.headless_args.index("-p={prompt}"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

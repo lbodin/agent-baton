@@ -18,7 +18,9 @@
       ],
       "prompt_mode": "arg",
       "cwd_mode": "main",
-      "env": {},
+      "env": {
+        "PATH": "$HOME/.local/bin:$PATH"
+      },
       "verified_utc": null,
       "notes": "Auto-loads AGENTS.md via CLAUDE.md (@AGENTS.md)."
     },
@@ -39,7 +41,9 @@
       ],
       "prompt_mode": "arg",
       "cwd_mode": "main",
-      "env": {},
+      "env": {
+        "PATH": "$HOME/.local/bin:$PATH"
+      },
       "verified_utc": null,
       "notes": "Lower-effort Claude Opus profile for bounded/medium tasks."
     },
@@ -102,14 +106,17 @@
       "effort": "high",
       "strengths": [],
       "headless_args": [
-        "-p",
-        "--model", "{model}"
+        "--model", "{model}",
+        "--mode", "auto",
+        "-p={prompt}"
       ],
-      "prompt_mode": "arg",
+      "prompt_mode": "placeholder",
       "cwd_mode": "main",
-      "env": {},
+      "env": {
+        "PATH": "$HOME/.local/bin:$PATH"
+      },
       "verified_utc": null,
-      "notes": "Verify ~/.gemini/antigravity-cli/settings.json before headless runs; see README sandbox notes."
+      "notes": "Uses --mode auto and -p={prompt} (agy's -p takes the prompt as its value); see README sandbox notes."
     }
   }
 }
